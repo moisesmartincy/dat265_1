@@ -1,0 +1,57 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar simplificado para Vendedor -->
+        <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-success sidebar">
+            <div class="position-sticky pt-3">
+                <div class="sidebar-header text-center py-4">
+                    <h4 class="text-white">
+                        <i class="fas fa-cash-register"></i> Punto de Venta
+                    </h4>
+                    <p class="text-light small">Vendedor</p>
+                </div>
+                
+                <ul class="nav flex-column">
+                    <!-- Botón rápido para Nueva Venta -->
+                    <li class="nav-item mb-3">
+                        <a href="{{ url_for('ventas.nueva') }}" class="btn btn-light btn-lg w-100">
+                            <i class="fas fa-plus-circle"></i> Nueva Venta
+                        </a>
+                    </li>
+                    
+                    <!-- Menú rápido -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{ url_for('ventas.historial') }}">
+                            <i class="fas fa-history"></i> Historial Ventas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{ url_for('ventas.clientes') }}">
+                            <i class="fas fa-users"></i> Clientes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{ url_for('productos.lista_publica') }}">
+                            <i class="fas fa-box"></i> Productos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{ url_for('reportes.ventas_diarias') }}">
+                            <i class="fas fa-chart-line"></i> Ventas Hoy
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        
+        <!-- Contenido principal optimizado para ventas -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            {% block vendedor_content %}
+            <!-- Contenido específico para vendedor -->
+            {% endblock %}
+        </main>
+    </div>
+</div>
+{% endblock %}

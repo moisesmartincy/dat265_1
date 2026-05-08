@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sistema SAAS{% endblock %}</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Estilos por rol -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/role-based.css') }}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="role-{{ current_user.rol.nombre if current_user.is_authenticated else 'guest' }}">
+    
+    {% if current_user.is_authenticated %}
+        <!-- Cargar layout específico por rol -->
+        {% if current_user.rol.nombre == 'superadmin' %}
+            {% extends 'layouts/admin_layout.html' %}
+        {% elif current_user.rol.nombre == 'admin_empresa' %}
+            {% extends 'layouts/admin_layout.html' %}
+        {% elif current_user.rol.nombre == 'vendedor' %}
+            {% extends 'layouts/vendedor_layout.html' %}
+        {% elif current_user.rol.nombre == 'inventario' %}
+            {% extends 'layouts/inventario_layout.html' %}
+        {% elif current_user.rol.nombre == 'cliente' %}
+            {% extends 'layouts/cliente_layout.html' %}
+        {% else %}
+            {% extends 'layouts/default_layout.html' %}
+        {% endif %}
+    {% else %}
+        {% extends 'layouts/guest_layout.html' %}
+    {% endif %}
+    
+    {% block content %}{% endblock %}
+    
+    <!-- Scripts comunes -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{{ url_for('static', filename='js/role-permissions.js') }}"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!-- Dashboard específico para Vendedor -->
+<div class="row">
+    <!-- Estadísticas rápidas -->
+    <div class="col-md-3 mb-4">
+        <div class="card border-success">
+            <div class="card-body text-center">
+                <h1 class="display-4 text-success">{{ ventas_hoy|length }}</h1>
+                <p class="card-text">Ventas Hoy</p>
+                <a href="{{ url_for('ventas.nueva') }}" class="btn btn-success btn-sm">
+                    <i class="fas fa-plus"></i> Nueva Venta
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card border-primary">
+            <div class="card-body text-center">
+                <h1 class="display-4 text-primary">{{ total_clientes }}</h1>
+                <p class="card-text">Clientes</p>
+                <a href="{{ url_for('ventas.clientes') }}" class="btn btn-primary btn-sm">
+                    <i class="fas fa-users"></i> Ver Clientes
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card border-warning">
+            <div class="card-body text-center">
+                <h1 class="display-4 text-warning">{{ productos_activos }}</h1>
+                <p class="card-text">Productos Activos</p>
+                <a href="{{ url_for('productos.lista_publica') }}" class="btn btn-warning btn-sm">
+                    <i class="fas fa-box"></i> Ver Productos
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card border-info">
+            <div class="card-body text-center">
+                <h1 class="display-4 text-info">Bs {{ meta_ventas }}</h1>
+                <p class="card-text">Meta Diaria</p>
+                <div class="progress mt-2">
+                    <div class="progress-bar bg-info" style="width: {{ progreso_meta }}%">
+                        {{ progreso_meta }}%
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Acciones rápidas para vendedor -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <i class="fas fa-bolt"></i> Acciones Rápidas
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 text-center mb-3">
+                        <a href="{{ url_for('ventas.nueva') }}" class="btn btn-lg btn-success w-100 py-3">
+                            <i class="fas fa-cash-register fa-2x mb-2"></i><br>
+                            Nueva Venta
+                        </a>
+                    </div>
+                    <div class="col-md-3 text-center mb-3">
+                        <a href="{{ url_for('ventas.historial') }}" class="btn btn-lg btn-primary w-100 py-3">
+                            <i class="fas fa-history fa-2x mb-2"></i><br>
+                            Historial
+                        </a>
+                    </div>
+                    <div class="col-md-3 text-center mb-3">
+                        <a href="{{ url_for('ventas.clientes') }}" class="btn btn-lg btn-info w-100 py-3">
+                            <i class="fas fa-user-plus fa-2x mb-2"></i><br>
+                            Nuevo Cliente
+                        </a>
+                    </div>
+                    <div class="col-md-3 text-center mb-3">
+                        <a href="{{ url_for('productos.lista_publica') }}" class="btn btn-lg btn-warning w-100 py-3">
+                            <i class="fas fa-search fa-2x mb-2"></i><br>
+                            Buscar Producto
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Últimas ventas -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-history"></i> Últimas Ventas
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Cliente</th>
+                                <th>Total</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for venta in ultimas_ventas %}
+                            <tr>
+                                <td>V-{{ venta.id }}</td>
+                                <td>{{ venta.cliente.nombre if venta.cliente else 'Cliente General' }}</td>
+                                <td>Bs {{ venta.total }}</td>
+                                <td>{{ venta.fecha_venta.strftime('%d/%m/%Y %H:%M') }}</td>
+                                <td>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-print"></i> Imprimir
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
